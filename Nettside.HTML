@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gjenbruk av betongelementer</title>
+  <meta name="description" content="En enkel, responsiv nettside som forklarer hvorfor og hvordan man gjenbruker betongelementer i byggeprosjekter." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f172a'/><text x='50' y='58' font-size='52' text-anchor='middle' fill='white'>B</text></svg>">
+  <style>
+    
+    :root {
+      --bg: #0f172a; /* slate-900 */
+      --bg-2: #111827; /* gray-900 */
+      --fg: #e5e7eb; /* gray-200 */
+      --muted: #9ca3af; /* gray-400 */
+      --brand: #22c55e; /* green-500 */
+      --brand-2: #16a34a; /* green-600 */
+      --surface: #111827; /* panel */
+      --card: #111827;
+      --border: #1f2937;
+      --focus: #93c5fd; /* blue-300 */
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height: 1.5;
+      color: var(--fg);
+      background: linear-gradient(180deg, var(--bg) 0%, #0b1220 100%);
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(15,23,42,0.8); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: .75rem 0; }
+    .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 700; }
+    .brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--brand); color: #08210f; font-weight: 900; }
+    nav ul { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+    nav a { padding: .5rem .75rem; border-radius: 999px; }
+    nav a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    nav a:hover { background: #0b1325; }
+
+    .hero { padding: 6rem 0 3rem; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+    .hero p { color: var(--muted); margin: 0 auto 1.5rem; max-width: 60ch; }
+    .cta { display: inline-flex; gap: .75rem; align-items: center; background: var(--brand); color: #06210e; border: none; padding: .8rem 1rem; border-radius: 12px; font-weight: 700; cursor: pointer; }
+    .cta:hover { background: var(--brand-2); }
+
+    /* Sections */
+    section { padding: 3rem 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-top: 0; }
+    p.lead { color: var(--muted); max-width: 65ch; }
+
+    .grid { display: grid; gap: 1rem; }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .hero { padding-top: 4rem; }
+    }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1rem; }
+    .card h3 { margin-top: 0; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+
+    /* Calculator */
+    .calc { display: grid; gap: .75rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .row label { display: block; font-size: .9rem; color: var(--muted); }
+    input[type="number"], select { width: 100%; padding: .6rem .7rem; border-radius: 10px; border: 1px solid var(--border); background: #0b1325; color: var(--fg); }
+    input[type="range"] { width: 100%; }
+    .stat { display: grid; gap: .25rem; }
+    .stat .value { font-weight: 800; font-size: 1.4rem; }
+
+    /* Footer */
+    footer { padding: 2rem 0 4rem; color: var(--muted); text-align: center; border-top: 1px solid var(--border); }
+
+    /* Accessibility helpers */
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    .video-embed { position: relative; width: 100%; aspect-ratio: 16/9; }
+    .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Hopp til innhold</a>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Hovedmeny">
+      <a class="brand" href="#top" aria-label="Gå til toppen">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>Betong Gjenbruk</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#hvorfor">Hvorfor</a></li>
+          <li><a href="#hvordan">Hvordan</a></li>
+          <li><a href="#kalkulator">Kalkulator</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container">
+        <h1>Gjenbruk av betongelementer</h1>
+        <p>Bevar materialenes innebygde karbon. Reduser avfall og kostnader. Denne siden gir et raskt overblikk og et enkelt verktøy for å estimere klimagevinst ved gjenbruk.</p>
+        <button class="cta" onclick="document.getElementById('kalkulator').scrollIntoView({behavior:'smooth'})" aria-label="Gå til kalkulator">
+          Prøv kalkulatoren
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Hvorfor -->
+    <section id="hvorfor">
+      <div class="container">
+        <h2>Hvorfor gjenbruke?</h2>
+        <p class="lead">Gjenbruk av betongelementer kan redusere behovet for nyproduksjon, transport og knusing. Det gir lavere klimagassutslipp og raskere byggeprosesser der logistikk og prosjektering er planlagt for demontering.</p>
+        <div class="grid grid-3" role="list">
+          <article class="card" role="listitem">
+            <h3>Klima og miljø</h3>
+            <p>Betong har ekstremt høye utslipp under nyproduksjon. Gjenbruk kan unngå store deler av disse.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Ressurser</h3>
+            <p>Bevarer natur og råvarer, ta vare på kloden. Karbonavgiftene stiger, sørg for å være forut din tid.</p>
+          </article>
+          <article class="card" role="listitem">
+            <h3>Tid og kostnad</h3>
+            <p>Med riktig planlegging kan det spares både tid og penger med korrekt demontering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hvordan -->
+    <section id="hvordan">
+      <div class="container">
+        <h2>Hvordan gjennomføre</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Flyt</h3>
+            <ol>
+              <li>Design: Designe løsninger som lar seg lettere demontere.</li>
+              <li>Kalkulering: Sikre at montering faktisk sikrer miljøgevinst.</li>
+              <li>Montering: Montere for lettere demontering.</li>
+              <li>Bruk: Elementet står i bygget.</li>
+              <li>Demontering: Elementet demonteres av sertifiserte aktører.</li>
+              <li>Logistikk: Transport, lagring og klargjøring til viderebruk.</li>
+              <li>Remontering: Elementet blir brukt til nytt prosjekt atter en gang.</li>
+              <li>Markedsføre: Sørge for at et mangfold av bedrifter ser muligheten ved gjenbruk.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Typiske avklaringer</h3>
+            <table aria-label="Avklaringer">
+              <thead>
+                <tr><th>Tema</th><th>Hva må på plass</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Bæreevne</td><td>Kapasitetsverifikasjon og lastforutsetninger</td></tr>
+                <tr><td>Dokumentasjon</td><td>Produktdata, prøver, sporbart ID-system</td></tr>
+                <tr><td>Brann</td><td>Overdekning, sonekrav, eksponeringsklasse</td></tr>
+                <tr><td>Frost/klima</td><td>Miljøklasse, overflate, skader</td></tr>
+                <tr><td>Lyd/energi</td><td>Sammenføyninger, kuldebro, tetthet</td></tr>
+                <tr><td>Tilstand</td><td>Tilstand på produktet/elementet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kalkulator -->
+    <section id="kalkulator" aria-labelledby="calc-title">
+      <div class="container">
+        <h2 id="calc-title">Forenklet klimakalkulator</h2>
+        <p class="lead">Gir et grovt overslag. Tallene er antakelser og må erstattes med prosjektspesifikke data.</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <form class="calc" oninput="updateCalc()" onsubmit="event.preventDefault()">
+              <div class="row">
+                <label>
+                  Mengde elementer (m² dekkeflate)
+                  <input id="area" type="number" min="1" step="1" value="200" aria-describedby="area-help" />
+                </label>
+                <label>
+                  Tykkelse (mm)
+                  <input id="thk" type="number" min="50" step="10" value="200" />
+                </label>
+              </div>
+              <div class="row">
+                <label>
+                  Andel gjenbruk (%)
+                  <input id="reuse" type="range" min="0" max="100" value="60" />
+                </label>
+                <label>
+                  Transport nyprod. (km)
+                  <input id="kmNew" type="number" min="0" step="10" value="120" />
+                </label>
+              </div>
+              <div class="row">
+                <label>
+                  Transport gjenbruk (km)
+                  <input id="kmRe" type="number" min="0" step="10" value="40" />
+                </label>
+                <label>
+                  Armeringsandel (%)
+                  <input id="rebarPct" type="number" min="0" max="10" step="0.5" value="1.2" />
+                </label>
+              </div>
+              <p id="area-help" class="muted">Anta massivdekkesnitt. Egenvekt ~ 25 kN/m³.</p>
+            </form>
+          </div>
+          <div class="card" aria-live="polite">
+            <div class="grid">
+              <div class="stat">
+                <div class="label">Unngåtte utslipp (kg CO₂e)</div>
+                <div id="co2saved" class="value">–</div>
+              </div>
+              <div class="stat">
+                <div class="label">Materialmasse gjenbrukt (tonn)</div>
+                <div id="tonReuse" class="value">–</div>
+              </div>
+              <div class="stat">
+                <div class="label">Antatt avfallsreduksjon (tonn)</div>
+                <div id="waste" class="value">–</div>
+              </div>
+            </div>
+            <p class="lead">Forutsetninger: produksjon 280 kg CO₂e/m³ betong, armering 1,9 kg CO₂e/kg, transport 0,09 kg CO₂e/tkm. Dette er grove standardverdier for demonstrasjon.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eksempler -->
+    <section id="case">
+      <div class="container">
+        <h2>Eksempler</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Veidekke Hovedkontor </h3>
+            <p>På Ulven i Oslo har Veidekke begynt arbeidet med det som skal bli deres nye hovedkontor. Her skal klimagassutslippene ned, og det tenkes derfor nytt og offensivt rundt bruk av plasstøpt betong.</p>
+
+          </article>
+          <article class="card">
+            <h3>ReCreate pilot: Finland</h3>
+            <p>Det finske donorbygget bestod av prefabrikkerte elementer og var et kontorbygg på syv etasjer, liggende i sentrum av Tammerfors. Bygget ble oppført i 1982. Tomten var blitt omregulert til boligformål og derfor ble prosjektpartner Skanska engasjert til å bruke bygget som et demonteringspilotprosjekt for ReCreate.</p>
+          </article>
+          <article class="card">
+            <h3>ReCreate pilot: Tyskland</h3>
+            <p>Pilotprosjektet i Hohenmölsen i Tyskland representerer et innovativt skritt mot sirkulær og bærekraftig bygging. Byen planlegger å oppføre et ungdomssenter ved å bruke prefabrikkerte betongelementer hentet fra en donorbygning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Video -->
+    <section id="video">
+      <div class="container">
+        <h2>Video</h2>
+        <div class="card">
+          <div class="video-embed" role="region" aria-label="YouTube-video">
+            <iframe
+              src="https://www.youtube.com/embed/dy5xLVx2NGY"
+              title="YouTube video"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="lead">Kort introduksjon til gjenbruk av betongelementer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <h2>FAQ</h2>
+        <details class="card">
+          <summary>Er gjenbruk tillatt i henhold til standarder?</summary>
+          <p>Ja, med tilstrekkelig dokumentasjon på egenskaper og sporbarhet. Prosjekterende må verifisere ytelser mot gjeldende regelverk.</p>
+        </details>
+        <details class="card">
+          <summary>Hva om dimensjonene ikke passer?</summary>
+          <p>Vurder moduljustering eller sekundærbæring. Unngå inngripende bearbeiding som svekker kapasitet uten ny verifikasjon.</p>
+        </details>
+        <details class="card">
+          <summary>Hvordan håndtere brann- og miljøklasser?</summary>
+          <p>Kontroller overdekning og eksponering. Oppgrader med påstøp, puss eller andre tiltak der nødvendig.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt">
+      <div class="container">
+        <h2>Kontakt</h2>
+        <div class="card">
+          <form class="calc" onsubmit="event.preventDefault(); alert('Takk. Skjema er kun en demo.');">
+            <div class="row">
+              <label>Navn<input type="text" style="background:#28334b" required></label>
+              <label>E-post<input type="email" style="background:#28334b"  required></label>
+            </div>
+            <label>Melding<textarea placeholder="Vennligst ikke kontakt oss, erru grei" style="width:100%; min-height: 120px; padding:.6rem .7rem; border-radius:10px; border:1px solid var(--border); background:#0b1325; color:var(--fg)"></textarea></label>
+            <div>
+              <button class="cta" type="submit">Send melding</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> Betong Gjenbruk. Demo for grunnleggende nettside.</p>
+    </div>
+  </footer>
+
+  <script>
+    function updateCalc(){
+      const area = parseFloat(document.getElementById('area').value || 0); // m²
+      const thk = parseFloat(document.getElementById('thk').value || 0); // mm
+      const reuse = parseFloat(document.getElementById('reuse').value || 0) / 100; // 0..1
+      const kmNew = parseFloat(document.getElementById('kmNew').value || 0);
+      const kmRe = parseFloat(document.getElementById('kmRe').value || 0);
+      const rebarPct = parseFloat(document.getElementById('rebarPct').value || 0) / 100; // mass %
+
+      // Enkle faktorer (kun for demo)
+      const co2Concrete_m3 = 280; // kg CO2e per m3 betong (antatt)
+      const co2Rebar_kg = 1.9;    // kg CO2e per kg stål (antatt)
+      const densityConcrete = 2400; // kg/m3
+      const co2PerTkm = 0.09;     // kg CO2e per tonn-km
+
+      const volume = area * (thk/1000); // m3
+      const massConcrete = volume * densityConcrete; // kg
+      const massRebar = massConcrete * rebarPct; // kg
+
+      // Utslipp ved nyproduksjon (betong + armering)
+      const co2New = volume * co2Concrete_m3 + massRebar * co2Rebar_kg;
+
+      // Transport antakelser: 1 tonn per 1 m3*2.4 -> mass in tonn
+      const tons = (massConcrete + massRebar) / 1000;
+      const co2TransNew = tons * kmNew * co2PerTkm;
+      const co2TransRe = tons * kmRe * co2PerTkm;
+
+      // Andel som gjenbrukes: unngår produksjon og reduserer transport
+      const savedProduction = co2New * reuse;
+      const savedTransport = Math.max(co2TransNew - co2TransRe, 0) * reuse;
+      const co2Saved = savedProduction + savedTransport;
+
+      // Output
+      document.getElementById('co2saved').textContent = Math.round(co2Saved).toLocaleString('no-NO');
+      document.getElementById('tonReuse').textContent = (tons * reuse).toFixed(1).toLocaleString('no-NO');
+      document.getElementById('waste').textContent = (tons * reuse).toFixed(1).toLocaleString('no-NO');
+    }
+    updateCalc();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
